@@ -40,6 +40,8 @@ L’hypothèse était qu’Apache cherchait un mauvais fichier d’accueil (inde
 
 En vérifiant la configuration du vhost `www-woodytoys-lab.conf`, j’ai trouvé la cause : la directive `DirectoryIndex` était définie sur `home.html` alors que le fichier réellement présent dans le répertoire du site est `index.html`.
 
+<img width="1540" height="910" alt="Capture d’écran 2025-12-15 153507" src="https://github.com/user-attachments/assets/589da0ec-5348-4b55-9f2f-17abaea25663" />
+
 ## 4. Proposition de solution
 J’ai corrigé le vhost en remplaçant `DirectoryIndex home.html` par `DirectoryIndex index.html`.  
 
