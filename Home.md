@@ -42,26 +42,3 @@ J’ai corrigé la configuration en remplaçant `DirectoryIndex home.html` par `
 Ensuite, j’ai redémarré Apache avec `apache2ctl restart` pour que la modification soit prise en compte. [file:attached_image:1]  
 
 Pour valider, j’ai relancé exactement le même test qu’au début depuis “atelier” (commande links sur l’URL), et cette fois la page du site s’affichait correctement. [file:attached_image:1]  
-
-Si tu veux, je peux aussi te le reformater en “copier/coller direct” dans le wiki (avec les titres exactement comme dans le template), et je peux ajouter une mini section “preuves” en fin de chaque partie avec “Capture X” pour que ça colle au style demandé.
-
-[1](https://[dev](https://dev.to/supcik/guide-de-redaction-de-rapports-pour-les-etudiants-2g2k).to/supcik/guide-de-redaction-de-rapports-pour-les-etudiants-2g2k)
-[2](https://www.scribbr.fr/memoire/exemples-de-problematique/)
-[3](https://fr.smartsheet.com/sites/default/files/2024-02/IC-Project-Debrief-Report-Example-11408_FR.PDF)
-[4](https://www.univ-orleans.fr/upload/public/2021-11/rapport_19-20_demagny_emilie_japon.pdf)
-[5](https://wiki.teluq.ca/wikitedia/index.php/Exemple_r%C3%A9solu)
-[6](https://proredaction.com/rapport-de-stage/problematique-rapport-de-stage/)
-[7](https://www.iasa-france.com/structurer-efficacement-son-rapport-dintervention-technique-les-etapes-cles/)
-[8](https://www.scribbr.fr/memoire/exemple-analyse-du-probleme/)
-[9](https://accros.etsmtl.ca/rapports/findetudes/rapport_fin_etudes/guide_redaction.pdf)
-[10](https://installations.mediciportal.com/rapport-dincident-informatique-exemple-word/)
-[11](https://blog.hubspot.fr/service/rapport-incident)
-[12](http://www.ingveh.ulg.ac.be/uploads/education/misc/REDIGER_UN_RAPPORT_TECHNIQUE.pdf)
-[13](https://olympiade.mediciportal.com/exemple-dun-rapport-de-panne-guide-complet/)
-[14](https://www.irege.univ-smb.fr/wp-content/uploads/2020/11/Rapport_AF_final_synthese_DFR_170120.pdf)
-[15](https://www.etudierenhainaut.be/documents/isips/2022-2023/Guide_de_r%C3%A9daction.pdf)
-[16](https://tendance.merkaato.com/rapport-dincident-technique-bonnes-pratiques-et-exemple-a-utiliser/)
-[17](https://www.isfsc.be/wp-content/uploads/2022/04/fiches_UE_EMU_BLOC1_Q1_Q2.pdf)
-[18](https://loop.gel.ulaval.ca/fileadmin/documents/Liens_utiles/Guide_redaction_V2004.pdf)
-[19](https://sfp73.fr/wp-content/uploads/2024/10/2-Rapport.pdf)
-[20](https://wedc-knowledge.lboro.ac.uk/resources/booklets/G009FR-La-redaction-d-un-rapport-le-guide-online.pdf)
