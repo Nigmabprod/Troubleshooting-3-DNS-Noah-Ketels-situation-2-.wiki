@@ -4,41 +4,43 @@ Date : 15/12/2025
 Usage des IAGs : Utilisée uniquement pour m’aider à rédiger le rapport.
 
 ## 1. Bug Report
-Dans le labo GNS3, j’ai démarré les machines (DHCP, résolveur DNS, SOA et serveur WWW) puis j’ai testé le site **www.woodytoys.lab** depuis le PC “atelier”. (On voit le test via links sur la capture 4.) [file:attached_image:1]  
+Dans le labo GNS3, j’ai démarré les machines (DHCP, résolveur DNS, SOA et serveur WWW), puis j’ai testé l’accès au site **www.woodytoys.lab** depuis le PC “atelier”.  
 
-Le nom de domaine se résolvait bien et la machine répondait au ping, donc a priori le réseau et le DNS étaient OK. (Le ping renvoie bien 192.168.0.4 et aucune perte.) [file:attached_image:1]  
+Au niveau réseau, le serveur web répondait bien au ping via son nom, donc la résolution DNS + la connectivité IP semblaient correctes.  
 
-Par contre, quand j’essayais d’ouvrir le site avec links, au lieu d’avoir la page d’accueil, j’avais une page d’erreur “Not Found / 404”. [file:attached_image:1]  
+Par contre, dès que j’essayais d’ouvrir le site avec `links http://www.woodytoys.lab`, je tombais sur une page d’erreur “Not Found / 404” au lieu de la page d’accueil.
 
 ## 2. Collecte des symptômes
-- Outil : `ping`  
-  - Machine / commande : PC “atelier” → `ping www.woodytoys.lab` [file:attached_image:1]  
-  - Résultat attendu : si DNS + connectivité OK, je reçois des réponses ICMP [file:attached_image:1]  
-  - Résultat obtenu : je reçois des réponses de 192.168.0.4, 0% de pertes [file:attached_image:1]  
-  - Ce que j’en déduis : le nom de domaine pointe vers la bonne IP et le serveur est joignable sur le réseau, donc ce n’est probablement pas un souci de câblage/routage/DNS. [file:attached_image:1]  
+- Outil : `ping` (depuis “atelier”)  
+  - Paramètres : `ping www.woodytoys.lab`  
+  - Output attendu : réponses ICMP si DNS + réseau OK  
+  - Output obtenu : réponses et 0% de perte  
+  - Déduction : DNS et connectivité vers le serveur WWW OK, donc le problème n’a pas l’air d’être “réseau pur”.
 
-- Outil : `links`  
-  - Machine / commande : PC “atelier” → `links http://www.woodytoys.lab` [file:attached_image:1]  
-  - Résultat attendu : voir le contenu du site (page d’accueil) [file:attached_image:1]  
-  - Résultat obtenu : page “Not Found” [file:attached_image:1]  
-  - Ce que j’en déduis : le serveur web répond (donc Apache tourne), mais il ne trouve pas ce qu’il doit servir comme page d’accueil. [file:attached_image:1]  
+- Outil : `links` (depuis “atelier”)  
+  - Paramètres : `links http://www.woodytoys.lab`  
+  - Output attendu : affichage de la page d’accueil  
+  - Output obtenu : message “Not Found / 404”  
+  - Déduction : le service web répond, mais il n’arrive pas à servir la page demandée (souvent lié au document racine ou au fichier d’index).
 
-- Outil : vérification du contenu du dossier web (`ls`)  
-  - Machine / commande : sur la VM “www”, je vais dans `/var/www/html/www` et je liste les fichiers [file:attached_image:1]  
-  - Résultat attendu : un fichier du style `index.html` [file:attached_image:1]  
-  - Résultat obtenu : je vois bien `index.html` dans le dossier [file:attached_image:1]  
-  - Ce que j’en déduis : la page existe bien, donc si Apache renvoie “Not Found”, c’est possiblement qu’il cherche un autre nom de fichier par défaut. [file:attached_image:1]  
+- Outil : `ls` (sur le serveur WWW)  
+  - Paramètres : aller dans `/var/www/html/www` et faire un `ls`  
+  - Output attendu : présence d’un fichier du type `index.html`  
+  - Output obtenu : `index.html` est bien présent  
+  - Déduction : le fichier existe, donc si Apache ne l’affiche pas, c’est probablement qu’il cherche un autre nom de fichier par défaut.
 
 ## 3. Identification et description du problème
-À ce stade, tout indiquait que le souci venait du serveur WWW (pas du réseau). (Ping OK + erreur 404 via links.) [file:attached_image:1]  
+À partir de ces indices, j’ai conclu que ce n’était pas un souci DNS/réseau mais un souci côté serveur web (Apache).  
 
-En regardant la conf du vhost Apache `www-woodytoys-lab.conf`, j’ai remarqué que la directive `DirectoryIndex` était réglée sur `home.html`. [file:attached_image:1]  
+L’hypothèse était qu’Apache cherchait un mauvais fichier d’accueil (index), ce qui expliquerait l’erreur “Not Found” alors que le dossier contient bien une page.  
 
-Or, dans le dossier du site, le fichier présent s’appelle `index.html` et pas `home.html`, donc Apache cherchait un fichier qui n’existait pas → d’où le “Not Found”. [file:attached_image:1]  
+En vérifiant la configuration du vhost `www-woodytoys-lab.conf`, j’ai trouvé la cause : la directive `DirectoryIndex` était définie sur `home.html` alors que le fichier réellement présent dans le répertoire du site est `index.html`.
 
 ## 4. Proposition de solution
-J’ai corrigé la configuration en remplaçant `DirectoryIndex home.html` par `DirectoryIndex index.html` dans `www-woodytoys-lab.conf`. [file:attached_image:1]  
+J’ai corrigé le vhost en remplaçant `DirectoryIndex home.html` par `DirectoryIndex index.html`.  
 
-Ensuite, j’ai redémarré Apache avec `apache2ctl restart` pour que la modification soit prise en compte. [file:attached_image:1]  
+Ensuite, j’ai redémarré Apache avec `apache2ctl restart` pour appliquer la modification.  
 
-Pour valider, j’ai relancé exactement le même test qu’au début depuis “atelier” (commande links sur l’URL), et cette fois la page du site s’affichait correctement. [file:attached_image:1]  
+Pour valider, j’ai relancé le test depuis le PC “atelier” avec `links http://www.woodytoys.lab` et la page s’affichait correctement.
+
+***
