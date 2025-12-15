@@ -42,5 +42,7 @@ J’ai corrigé le vhost en remplaçant `DirectoryIndex home.html` par `Director
 Ensuite, j’ai redémarré Apache avec `apache2ctl restart` pour appliquer la modification.  
 
 Pour valider, j’ai relancé le test depuis le PC “atelier” avec `links http://www.woodytoys.lab` et la page s’affichait correctement.
+<img width="1842" height="1037" alt="Capture d’écran 2025-12-15 153841" src="https://github.com/user-attachments/assets/66313eb2-be41-481c-8d5b-30ee72e81d85" />
+
 
 ***
