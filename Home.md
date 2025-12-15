@@ -10,12 +10,16 @@ Au niveau réseau, le serveur web répondait bien au ping via son nom, donc la r
 
 Par contre, dès que j’essayais d’ouvrir le site avec `links http://www.woodytoys.lab`, je tombais sur une page d’erreur “Not Found / 404” au lieu de la page d’accueil.
 
+<img width="991" height="625" alt="Capture d’écran 2025-12-15 152659" src="https://github.com/user-attachments/assets/fd2663be-3ed1-422d-ac45-ee7a9a8c344d" />
+
 ## 2. Collecte des symptômes
 - Outil : `ping` (depuis “atelier”)  
   - Paramètres : `ping www.woodytoys.lab`  
   - Output attendu : réponses ICMP si DNS + réseau OK  
   - Output obtenu : réponses et 0% de perte  
   - Déduction : DNS et connectivité vers le serveur WWW OK, donc le problème n’a pas l’air d’être “réseau pur”.
+
+<img width="937" height="638" alt="Capture d’écran 2025-12-15 152745" src="https://github.com/user-attachments/assets/4a928052-fc52-4ddf-8b06-feda7144ab00" />
 
 - Outil : `links` (depuis “atelier”)  
   - Paramètres : `links http://www.woodytoys.lab`  
@@ -42,6 +46,7 @@ J’ai corrigé le vhost en remplaçant `DirectoryIndex home.html` par `Director
 Ensuite, j’ai redémarré Apache avec `apache2ctl restart` pour appliquer la modification.  
 
 Pour valider, j’ai relancé le test depuis le PC “atelier” avec `links http://www.woodytoys.lab` et la page s’affichait correctement.
+
 <img width="1842" height="1037" alt="Capture d’écran 2025-12-15 153841" src="https://github.com/user-attachments/assets/66313eb2-be41-481c-8d5b-30ee72e81d85" />
 
 
